@@ -16,6 +16,10 @@ public:
 	int getId() const { return id; }
 	std::string getKilometerMark() const { return kilometerMark; }
 	bool isUnderRepair() const { return underRepair; }
+	static int getNextId() {
+
+		return nextPipeID;
+	}
 
 	void inputPipe();
 	void printPipe() const;

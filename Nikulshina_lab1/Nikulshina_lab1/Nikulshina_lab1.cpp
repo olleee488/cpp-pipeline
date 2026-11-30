@@ -56,14 +56,14 @@ std::set<int> selectSubset(const std::set<int>& foundIds) {
 	std::set<int> selected;
 	std::cout << "Enter ID (0 to finish):\n";
 	while (true) {
-		int id = GetCorrectNumber<int>(0, 1000000);
+		int id = GetCorrectNumber<int>(0, Pipe::getNextId() - 1);
 		if (id == 0)
 			break;
-		if (foundIds.count(id)) {
+		if (foundIds.contains(id)) {
 			selected.emplace(id);
 		}
 		else {
-			std::cout << "ID " << id << "not in found set\n";
+			std::cout << "ID " << id << " not in found set\n";
 		}
 	}
 	return selected;
@@ -166,13 +166,15 @@ int main() {
 		}
 
 		case 6: {
+			if (pipes.empty()) {
+				std::cout << "No pipes available\n";
+				break;
+			}
 			std::cout << "Enter pipe ID to edit: ";
-			int id = GetCorrectNumber<int>(1, 10000);
-			auto it = pipes.find(id);
-			if (it != pipes.end()) {
-				Pipe& p = it->second;
-				p.printPipe();
-				p.toggleRepair();
+			int id = GetCorrectNumber<int>(1, Pipe::getNextId() - 1);
+			if (pipes.contains(id)) {
+				pipes[id].printPipe();
+				pipes[id].toggleRepair();
 				std::cout << "Pipe update\n";
 			}
 			else {
@@ -182,12 +184,14 @@ int main() {
 		}
 
 		case 7: {
+			if (stations.empty()) {
+				std::cout << "No stations available\n";
+				break;
+			}
 			std::cout << "Enter station ID to edit: ";
-			int id = GetCorrectNumber<int>(1, 10000);
-			auto it = stations.find(id);
-			if (it != stations.end()) {
-				Station& s = it->second;
-				s.printStation();
+			int id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
+			if (stations.contains(id)) {
+				stations[id].printStation();
 				std::cout << "Manage workshops\n";
 				std::cout << "1. Start a workshop\n";
 				std::cout << "2. Stop a workshop\n";
@@ -197,10 +201,10 @@ int main() {
 				int sub = GetCorrectNumber<int>(0, 2);
 
 				if (sub == 1) {
-					s.startWorkshop();
+					stations[id].startWorkshop();
 				}
 				else if (sub == 2) {
-					s.stopWorkshop();
+					stations[id].stopWorkshop();
 				}
 			}
 			else {
@@ -210,6 +214,10 @@ int main() {
 		}
 
 		case 8: {
+			if (pipes.empty()) {
+				std::cout << "No pipes available\n";
+				break;
+			}
 			std::cout << "Batch edit pipes : \n 1. By name \n 2. By repair status \n Choice: ";
 			int sub = GetCorrectNumber<int>(1, 2);
 			std::set<int> found;
@@ -237,14 +245,10 @@ int main() {
 				std::cout << "Set under repair ? (1/0): ";
 				int r = GetCorrectNumber<int>(0, 1);
 				for (int id : selected) {
-					auto it = pipes.find(id);
-					if (it != pipes.end()) {
-						Pipe& p = it->second;
-						if ((r == 1 && !p.isUnderRepair()) || (r == 0 && p.isUnderRepair())) {
-							p.toggleRepair();
+						if ((r == 1 && !pipes[id].isUnderRepair()) || (r == 0 && pipes[id].isUnderRepair())) {
+							pipes[id].toggleRepair();
 						}
 					}
-				}
 				std::cout << "Edited " << selected.size() << " pipes\n";
 			}
 			else if (action == 2) {
@@ -257,20 +261,28 @@ int main() {
 		}
 
 		case 9 : {
+			if (pipes.empty()) {
+				std::cout << "No pipes available\n";
+				break;
+			}
 			std::cout << "Enter pipe ID to delete: ";
-			int id = GetCorrectNumber<int>(1, 10000);
+			int id = GetCorrectNumber<int>(1, Pipe::getNextId() - 1);
 			if (pipes.erase(id) > 0) {
 				std::cout << "Pipe deleted\n";
 			}
 			else {
-				std::cout << "Pipe not found";
+				std::cout << "Pipe not found\n";
 			}
 			break;
 		}
 
 		case 10: {
+			if (stations.empty()) {
+				std::cout << "No stations available\n";
+				break;
+			}
 			std::cout << "Enter station ID to delete: ";
-			int id = GetCorrectNumber<int>(1, 10000);
+			int id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
 			if (stations.erase(id) > 0) {
 				std::cout << "Station deleted \n";
 			}

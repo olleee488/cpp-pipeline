@@ -15,6 +15,10 @@ public:
 
 	int getId() const { return id; }
 	std::string getName() const { return name; }
+	static int getNextId() { 
+		
+		return nextStationID; 
+	}
 
 	double getInactivePercent() const {
 		if (workshops == 0) return 0;
