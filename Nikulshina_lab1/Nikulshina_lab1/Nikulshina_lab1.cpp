@@ -102,6 +102,62 @@ bool isPathExist(int start, int end, const std::vector<Link>& links) {
 	return false;
 }
 
+void linkStation(std::unordered_map<int, Pipe>& pipes,
+	const std::unordered_map<int, Station>& stations,
+	std::vector<Link>& links) {
+
+	std::cout << "Enter input Station id: ";
+	int in_id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
+	std::cout << "Enter output Station id: ";
+	int out_id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
+
+	if (stations.find(in_id) == stations.end() || stations.find(out_id) == stations.end()) {
+		std::cout << "Station not found.\n";
+		return;
+	}
+
+	if (isPathExist(out_id, in_id, links)) {
+		std::cout << "Error: Link has a cycle.\n";
+		return;
+	}
+
+	std::cout << "Enter diameter (500, 700, 1000, 1400): ";
+	int diam;
+	while (true) {
+		diam = GetCorrectNumber<int>(500, 1400);
+		if (diam == 500 || diam == 700 || diam == 1000 || diam == 1400) break;
+		std::cout << "Input only 500, 700, 1000 or 1400: ";
+	}
+
+	int found_pipe_id = -1;
+	for (auto& [id, p] : pipes) {
+		if (!p.getIsConnected() && p.getDiameter() == diam) {
+			found_pipe_id = id;
+			break;
+		}
+	}
+
+	if (found_pipe_id != -1) {
+		pipes[found_pipe_id].setIsConnected(true);
+		links.push_back({ in_id, out_id, found_pipe_id });
+		std::cout << "Linked using free pipe id=" << found_pipe_id << "\n";
+	}
+	else {
+		std::cout << "No free pipe with diameter " << diam << " found. Create a new one? (1-yes, 0-no): ";
+		if (GetCorrectNumber<int>(0, 1) == 1) {
+			Pipe new_pipe;
+			new_pipe.setDiameter(diam);
+			new_pipe.setIsConnected(true);
+			pipes.emplace(new_pipe.getId(), new_pipe);
+			links.push_back({ in_id, out_id, new_pipe.getId() });
+			std::cout << "Created and linked new pipe id=" << new_pipe.getId() << "\n";
+		}
+		else {
+			std::cout << "Link cancelled.\n";
+		}
+	}
+}
+
 void showMenu() {
 	std::cout << "Control menu\n";
 	std::cout << "1. Add a pipe\n";

@@ -25,6 +25,7 @@ public:
 	int getDiameter() const { return diameter; }
 	bool getIsConnected() const { return isConnected; }
 	void setIsConnected(bool state) { isConnected = state; }
+	void setDiameter(int d) { diameter = d; }
 
 	void inputPipe();
 	void printPipe() const;
