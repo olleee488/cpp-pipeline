@@ -8,6 +8,10 @@
 #include "Pipe.h"
 #include "Station.h"
 #include "utils.h"
+#include <vector>
+#include <queue>
+#include <map>
+#include <algorithm>
 
 bool filterPipeByName(const Pipe& p, const std::string& name) {
 	return p.getKilometerMark().find(name) != std::string::npos;
@@ -67,6 +71,35 @@ std::set<int> selectSubset(const std::set<int>& foundIds) {
 		}
 	}
 	return selected;
+}
+
+struct Link {
+	int station_in;
+	int station_out;
+	int pipe_id;
+};
+
+bool isPathExist(int start, int end, const std::vector<Link>& links) {
+	if (start == end) return true;
+	std::queue<int> q;
+	std::set<int> visited;
+	q.push(start);
+	visited.insert(start);
+
+	while (!q.empty()) {
+		int current = q.front();
+		q.pop();
+		for (const auto& link : links) {
+			if (link.station_in == current) {
+				if (link.station_out == end) return true;
+				if (visited.find(link.station_out) == visited.end()) {
+					visited.insert(link.station_out);
+					q.push(link.station_out);
+				}
+			}
+		}
+	}
+	return false;
 }
 
 void showMenu() {

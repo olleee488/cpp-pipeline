@@ -168,7 +168,14 @@
             "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\xsmf_control.h",
             "c:\\users\\ольга\\source\\repos\\cpp-pipeline\\nikulshina_lab1\\nikulshina_lab1\\pipe.h",
             "c:\\users\\ольга\\source\\repos\\cpp-pipeline\\nikulshina_lab1\\nikulshina_lab1\\station.h",
-            "c:\\users\\ольга\\source\\repos\\cpp-pipeline\\nikulshina_lab1\\nikulshina_lab1\\utils.h"
+            "c:\\users\\ольга\\source\\repos\\cpp-pipeline\\nikulshina_lab1\\nikulshina_lab1\\utils.h",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\queue",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_heap_algorithms.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\deque",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\map",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\algorithm",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_int128.hpp",
+            "c:\\program files\\microsoft visual studio\\18\\community\\vc\\tools\\msvc\\14.51.36231\\include\\__msvc_minmax.hpp"
         ],
         "ImportedModules": [],
         "ImportedHeaderUnits": []
