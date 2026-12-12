@@ -26,10 +26,10 @@ bool filterStationByInactive(const Station& s, const double& percent) {
 }
 
 template <typename TObj, typename T>
-std::set<int> Search(const std::unordered_map<int, TObj>& objs, bool(*filterer)(const TObj&, const T&), const T& x) {
+std::set<int> Search(const std::unordered_map<int, TObj>& objs, bool(*filter)(const TObj&, const T&), const T& x) {
 	std::set<int> subset;
 	for (const auto& [id, obj] : objs) {
-		if (filterer(obj, x)) {
+		if (filter(obj, x)) {
 			subset.emplace(id);
 		}
 	}
@@ -118,12 +118,16 @@ int main() {
 
 		case 3: {
 			std::cout << " \n  Pipes : \n ";
-			if (pipes.empty()) std::cout << "No pipes. \n";
-			for (const auto& [id, p] : pipes) p.printPipe();
+			if (pipes.empty()) 
+				std::cout << "No pipes. \n";
+			for (const auto& [id, p] : pipes) 
+				p.printPipe();
 
 			std::cout << " \n  Stations : \n ";
-			if (stations.empty()) std::cout << "No stations. \n";
-			for (const auto& [id, s] : stations) s.printStation();
+			if (stations.empty()) 
+				std::cout << "No stations. \n";
+			for (const auto& [id, s] : stations)
+				s.printStation();
 			break;
 		}
 
@@ -174,8 +178,15 @@ int main() {
 			int id = GetCorrectNumber<int>(1, Pipe::getNextId() - 1);
 			if (pipes.contains(id)) {
 				pipes[id].printPipe();
-				pipes[id].toggleRepair();
-				std::cout << "Pipe update\n";
+				std::cout << "Edit pipe? 1 - yes, 0 - no\n";
+				int sub = GetCorrectNumber<int>(0, 1);
+				if (sub == 1) {
+					pipes[id].toggleRepair();
+					std::cout << "Pipe updated\n";
+				}
+				else if (sub == 0) {
+					std::cout << "Pipe no updated\n";
+				}
 			}
 			else {
 				std::cout << "Pipe is not found\n";

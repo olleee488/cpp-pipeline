@@ -10,6 +10,7 @@ private:
 	int diameter;
 	bool underRepair;
 	static int nextPipeID;
+	bool isConnected;
 public:
 	Pipe();
 
@@ -20,6 +21,10 @@ public:
 
 		return nextPipeID;
 	}
+
+	int getDiameter() const { return diameter; }
+	bool getIsConnected() const { return isConnected; }
+	void setIsConnected(bool state) { isConnected = state; }
 
 	void inputPipe();
 	void printPipe() const;

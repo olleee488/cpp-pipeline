@@ -5,7 +5,7 @@
 int Pipe::nextPipeID = 1;
 
 Pipe::Pipe()
-	: id(nextPipeID++), kilometerMark(""), length(0), diameter(0), underRepair(false) {}
+	: id(nextPipeID++), kilometerMark(""), length(0), diameter(0), underRepair(false), isConnected(false) {}
 
 void Pipe::inputPipe() {
 	std::cout << "Enter the kilometer mark: ";
@@ -41,13 +41,14 @@ void Pipe::saveToFilePipe(std::ofstream& file) const {
 		<< kilometerMark << "\n"
 		<< length << "\n"
 		<< diameter << "\n"
-		<< underRepair << "\n";
+		<< underRepair << "\n"
+		<< isConnected << "\n";
 }
 
 void Pipe::loadFromFilePipe(std::ifstream& file) {
 	file >> id;
 	std::getline(file >> std::ws, kilometerMark);
-	file >> length >> diameter >> underRepair;
+	file >> length >> diameter >> underRepair >> isConnected;
 	if (id >= nextPipeID) {
 		nextPipeID = id + 1;
 	}
