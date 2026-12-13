@@ -26,6 +26,8 @@ public:
 	bool getIsConnected() const { return isConnected; }
 	void setIsConnected(bool state) { isConnected = state; }
 	void setDiameter(int d) { diameter = d; }
+	void setKilometerMark(const std::string& mark) { kilometerMark = mark; }
+	void setLength(double l) { length = l; }
 
 	void inputPipe();
 	void printPipe() const;

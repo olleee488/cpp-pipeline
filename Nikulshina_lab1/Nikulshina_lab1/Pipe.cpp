@@ -20,6 +20,8 @@ void Pipe::inputPipe() {
 	diameter = GetCorrectNumber<int>(10, 5000);
 
 	underRepair = false;
+
+	isConnected = false;
 }
 
 void Pipe::printPipe() const {
@@ -27,7 +29,8 @@ void Pipe::printPipe() const {
 		<< "Kilometer marker: " << kilometerMark << "\n"
 		<< "Length: " << length << "km\n"
 		<< "Diameter: " << diameter << "mm\n"
-		<< "Under repair: " << (underRepair ? "Yes" : "No") << "\n\n";
+		<< "Under repair: " << (underRepair ? "Yes" : "No") << "\n"
+		<< "Is connected: " << (isConnected ? "Yes" : "No") << "\n\n";
 }
 
 void Pipe::toggleRepair() {

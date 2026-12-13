@@ -147,6 +147,13 @@ void linkStation(std::unordered_map<int, Pipe>& pipes,
 		if (GetCorrectNumber<int>(0, 1) == 1) {
 			Pipe new_pipe;
 			new_pipe.setDiameter(diam);
+			std::cout << "Enter the kilometer mark for the new pipe: ";
+			std::string km;
+			INPUT_LINE(std::cin, km);
+			new_pipe.setKilometerMark(km);
+			std::cout << "Enter length (km): ";
+			double len = GetCorrectNumber<double>(0.1, 10000.0);
+			new_pipe.setLength(len);
 			new_pipe.setIsConnected(true);
 			pipes.emplace(new_pipe.getId(), new_pipe);
 			links.push_back({ in_id, out_id, new_pipe.getId() });
@@ -213,6 +220,8 @@ void showMenu() {
 	std::cout << "10. Delete a station\n";
 	std::cout << "11. Save to file\n";
 	std::cout << "12. Load from file\n";
+	std::cout << "13. Link Stations\n";
+	std::cout << "14. Topological Sort\n";
 	std::cout << "0. Exit\n";
 	std::cout << "Choose action: ";
 }
@@ -226,10 +235,11 @@ int main() {
 
 	std::unordered_map<int, Pipe> pipes;
 	std::unordered_map<int, Station> stations;
+	std::vector<Link> links;
 
 	while (true) {
 		showMenu();
-		int choice = GetCorrectNumber<int>(0, 12);
+		int choice = GetCorrectNumber<int>(0, 14);
 
 		switch (choice) {
 		case 1: {
@@ -480,6 +490,15 @@ int main() {
 				file.close();
 				std::cout << "Loaded" << pipes.size() << " pipes, " << stations.size() << " stations \n";
 			}
+			break;
+		}
+
+		case 13: {
+			linkStation(pipes, stations, links);
+			break;
+		}
+		case 14: {
+			topologicalSort(stations, links);
 			break;
 		}
 
