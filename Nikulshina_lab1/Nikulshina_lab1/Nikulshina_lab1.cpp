@@ -206,6 +206,75 @@ void topologicalSort(const std::unordered_map<int, Station>& stations, const std
 	std::cout << "\n";
 }
 
+void deletePipeSafe(std::unordered_map<int, Pipe>& pipes, std::vector<Link>& links) {
+	if (pipes.empty()) {
+		std::cout << "No pipes available\n";
+		return;
+	}
+	std::cout << "Enter pipe ID to delete: ";
+	int id = GetCorrectNumber<int>(1, Pipe::getNextId() - 1);
+
+	bool is_linked = false;
+	for (size_t i = 0; i < links.size(); ++i) {
+		if (links[i].pipe_id == id) {
+			is_linked = true;
+			std::cout << "This pipe connects Station " << links[i].station_in
+				<< " and Station " << links[i].station_out << ".\n";
+			std::cout << "Do you want to disconnect it and delete? (1 - yes, 0 - no): ";
+
+			if (GetCorrectNumber<int>(0, 1) == 1) {
+				links.erase(links.begin() + i);
+				std::cout << "Link disconnected.\n";
+			}
+			else {
+				std::cout << "Deletion cancelled.\n";
+				return;
+			}
+			break;
+		}
+	}
+
+	if (pipes.erase(id) > 0) std::cout << "Pipe deleted\n";
+	else std::cout << "Pipe not found\n";
+}
+
+void deleteStationSafe(std::unordered_map<int, Station>& stations, std::unordered_map<int, Pipe>& pipes, std::vector<Link>& links) {
+	if (stations.empty()) {
+		std::cout << "No stations available\n";
+		return;
+	}
+	std::cout << "Enter station ID to delete: ";
+	int id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
+
+	bool has_links = false;
+	for (const auto& link : links) {
+		if (link.station_in == id || link.station_out == id) {
+			has_links = true;
+			break;
+		}
+	}
+
+	if (has_links) {
+		std::cout << "Station is involved in connections. Delete it and disconnect all its pipes? (1 - yes, 0 - no): ";
+		if (GetCorrectNumber<int>(0, 1) == 0) {
+			std::cout << "Deletion cancelled.\n";
+			return;
+		}
+
+		for (int i = 0; i < links.size(); i++) {
+			if (links[i].station_in == id || links[i].station_out == id) {
+				pipes[links[i].pipe_id].setIsConnected(false);
+				links.erase(links.begin() + i);
+				i--;
+			}
+		}
+		std::cout << "All connected links were removed, pipes are now free.\n";
+	}
+
+	if (stations.erase(id) > 0) std::cout << "Station deleted \n";
+	else std::cout << "Station not found\n ";
+}
+
 void showMenu() {
 	std::cout << "Control menu\n";
 	std::cout << "1. Add a pipe\n";
@@ -412,34 +481,12 @@ int main() {
 		}
 
 		case 9 : {
-			if (pipes.empty()) {
-				std::cout << "No pipes available\n";
-				break;
-			}
-			std::cout << "Enter pipe ID to delete: ";
-			int id = GetCorrectNumber<int>(1, Pipe::getNextId() - 1);
-			if (pipes.erase(id) > 0) {
-				std::cout << "Pipe deleted\n";
-			}
-			else {
-				std::cout << "Pipe not found\n";
-			}
+			deletePipeSafe(pipes, links);
 			break;
 		}
 
 		case 10: {
-			if (stations.empty()) {
-				std::cout << "No stations available\n";
-				break;
-			}
-			std::cout << "Enter station ID to delete: ";
-			int id = GetCorrectNumber<int>(1, Station::getNextId() - 1);
-			if (stations.erase(id) > 0) {
-				std::cout << "Station deleted \n";
-			}
-			else {
-				std::cout << "Station not found\n ";
-			}
+			deleteStationSafe(stations, pipes, links);
 			break;
 		}
 
