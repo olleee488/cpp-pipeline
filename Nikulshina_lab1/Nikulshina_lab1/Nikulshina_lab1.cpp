@@ -158,6 +158,47 @@ void linkStation(std::unordered_map<int, Pipe>& pipes,
 	}
 }
 
+void topologicalSort(const std::unordered_map<int, Station>& stations, const std::vector<Link>& links) {
+	if (stations.empty()) {
+		std::cout << "No Stations available.\n";
+		return;
+	}
+
+	std::map<int, int> in_degree;
+	for (const auto& [id, st] : stations) in_degree[id] = 0;
+
+	for (const auto& link : links) in_degree[link.station_out]++;
+
+	std::queue<int> q;
+	for (const auto& [id, deg] : in_degree) {
+		if (deg == 0) q.push(id);
+	}
+
+	std::vector<int> order;
+	while (!q.empty()) {
+		int current = q.front();
+		q.pop();
+		order.push_back(current);
+
+		for (const auto& link : links) {
+			if (link.station_in == current) {
+				int next_st = link.station_out;
+				in_degree[next_st]--;
+				if (in_degree[next_st] == 0) q.push(next_st);
+			}
+		}
+	}
+
+	if (order.size() != stations.size()) {
+		std::cout << "Graph contains a cycle (Sort is impossible).\n";
+		return;
+	}
+
+	std::cout << "Topological order of Stations: ";
+	for (int id : order) std::cout << id << " ";
+	std::cout << "\n";
+}
+
 void showMenu() {
 	std::cout << "Control menu\n";
 	std::cout << "1. Add a pipe\n";
