@@ -474,6 +474,12 @@ int main() {
 			else if (action == 2) {
 				for (int id : selected) {
 					pipes.erase(id);
+					for (int i = 0; i < links.size(); i++) {
+						if (links[i].pipe_id == id) {
+							links.erase(links.begin() + i);
+							i--;
+						}
+					}
 				}
 				std::cout << "Deleted " << selected.size() << " pipes\n";
 			}
@@ -504,6 +510,10 @@ int main() {
 				for (const auto& [id, p] : pipes) p.saveToFilePipe(file);
 				file << stations.size() << "\n";
 				for (const auto& [id, s] : stations) s.saveToFileStation(file);
+				file << links.size() << "\n";
+				for (const auto& link : links) {
+					file << link.station_in << " " << link.station_out << " " << link.pipe_id << "\n";
+				}
 				file.close();
 				std::cout << "Saved \n";
 			}
@@ -521,6 +531,7 @@ int main() {
 			else {
 				pipes.clear();
 				stations.clear();
+				links.clear();
 				size_t n;
 				file >> n;
 				for (size_t i = 0; i < n; i++) {
@@ -533,6 +544,12 @@ int main() {
 					Station s;
 					s.loadFromFileStation(file);
 					stations.emplace( s.getId(), s );
+				}
+				file >> n;
+				for (size_t i = 0; i < n; i++) {
+					Link link;
+					file >> link.station_in >> link.station_out >> link.pipe_id;
+					links.push_back(link);
 				}
 				file.close();
 				std::cout << "Loaded" << pipes.size() << " pipes, " << stations.size() << " stations \n";
