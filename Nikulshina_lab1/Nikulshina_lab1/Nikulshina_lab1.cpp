@@ -11,7 +11,6 @@
 #include <vector>
 #include <queue>
 #include <map>
-#include <algorithm>
 
 bool filterPipeByName(const Pipe& p, const std::string& name) {
 	return p.getKilometerMark().find(name) != std::string::npos;
